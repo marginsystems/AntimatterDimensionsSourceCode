@@ -21,7 +21,7 @@ html {
 }
 
 #container {
-  cursor: url("cursor.cur"), auto !important;
+  cursor: auto !important;
 }
 
 body {

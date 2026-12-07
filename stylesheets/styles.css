@@ -311,7 +311,7 @@ body {
   src:
     local("Open Sans Cond Light"),
     local("OpenSans-CondensedLight"),
-    url("https://fonts.gstatic.com/s/opensanscondensed/v10/gk5FxslNkTTHtojXrkp-xBEur64QvLD-0IbiAdTUNXE.woff2") format("woff2");
+    url("OpenSans.ttf") format("truetype");
   unicode-range:
     U+0000-00FF,
     U+0131,
@@ -342,7 +342,7 @@ body {
 
 @font-face {
   font-family: Runescape;
-  src: url("Runescape.ttf");
+  src: url("Silkscreen-Regular.ttf");
 }
 
 @font-face {
@@ -1903,7 +1903,7 @@ br {
 }
 
 .t-s4 .o-primary-btn--disabled {
-  cursor: url("cursor.cur"), auto;
+  cursor: auto;
 }
 
 /* #endregion t-s4 */
