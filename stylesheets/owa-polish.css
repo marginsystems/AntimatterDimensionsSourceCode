@@ -1,0 +1,1343 @@
+/* Open Web Arcade — Antimatter Dimensions Modern Cosmic Studio Polish */
+
+@font-face {
+  font-family: "Open Sans";
+  src: url("OpenSans.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --owa-bg: #080c15;
+  --owa-bg-elev: #0f1626;
+  --owa-card: #131c2e;
+  --owa-card-hover: #19243b;
+  --owa-border: rgba(148, 163, 184, 0.16);
+  --owa-border-strong: rgba(148, 163, 184, 0.3);
+  --owa-text: #f1f5f9;
+  --owa-muted: #94a3b8;
+  --owa-dim: #64748b;
+  --owa-cyan: #38bdf8;
+  --owa-emerald: #10b981;
+  --owa-violet: #a78bfa;
+  --owa-amber: #fbbf24;
+  --owa-font-sans: "Open Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "Segoe UI", Roboto, sans-serif;
+  --owa-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Override harsh red/maroon/Typewriter default Modern UI theme cleanly */
+body.owa-polished,
+body.owa-polished.t-normal,
+body.owa-polished.s-base--dark {
+  --color-text: #f1f5f9 !important;
+  --color-text-inverted: #06121c !important;
+  --color-base: #111827 !important;
+  --color-accent: #38bdf8 !important;
+  --color-antimatter: #38bdf8 !important;
+  --color-antimatter--bg: rgba(56, 189, 248, 0.14) !important;
+  --color-good: #10b981 !important;
+  --color-good-dark: #059669 !important;
+  --color-bad: #475569 !important;
+  --color-notification: #fbbf24 !important;
+  background-color: var(--owa-bg) !important;
+  background-image: radial-gradient(
+      circle at 22% 18%,
+      rgba(56, 189, 248, 0.09),
+      transparent 48%
+    ),
+    radial-gradient(
+      circle at 82% 80%,
+      rgba(167, 139, 250, 0.08),
+      transparent 48%
+    ) !important;
+  color: var(--owa-text) !important;
+  font-family: var(--owa-font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.owa-polished #page,
+body.owa-polished button,
+body.owa-polished input,
+body.owa-polished select,
+body.owa-polished .o-tab-btn,
+body.owa-polished .o-primary-btn,
+body.owa-polished .c-modern-sidebar,
+body.owa-polished .c-modal {
+  font-family: var(--owa-font-sans) !important;
+}
+
+body.owa-polished .c-background-overlay {
+  background: transparent !important;
+}
+
+/* Hide dead Shop tab, floating Click for info / i widgets, raw save timer, and stray news ticker */
+body.owa-polished [data-owa-hide-shop="1"],
+body.owa-polished .o-tab-btn--shop,
+body.owa-polished .l-help-me,
+body.owa-polished .h2p-tutorial--glow,
+body.owa-polished .h2p-tooltip,
+body.owa-polished .o-save-timer,
+body.owa-polished.owa-hide-news .c-game-header__news-ticker,
+body.owa-polished.owa-hide-news .c-news-ticker {
+  display: none !important;
+}
+
+/* Style native notifications cleanly below our top-right HUD bar */
+body.owa-polished #notification-container,
+body.owa-polished .l-notification-container {
+  top: 52px !important;
+  right: 14px !important;
+  z-index: 65 !important;
+}
+
+body.owa-polished .o-notification {
+  border-radius: 10px !important;
+  background: rgba(15, 23, 42, 0.94) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(251, 191, 36, 0.55) !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5) !important;
+  font-family: var(--owa-font-sans) !important;
+  font-size: 1.2rem !important;
+  font-weight: 600 !important;
+  padding: 0.7rem 1.1rem !important;
+}
+
+/* Clean Sidebar Navigation Rail */
+body.owa-polished .c-modern-sidebar {
+  width: 14.5rem !important;
+  background: rgba(11, 16, 28, 0.94) !important;
+  border-right: 1px solid var(--owa-border) !important;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.35);
+  height: 100vh;
+  padding-top: 4.4rem; /* Clear OWA top-left badge cleanly */
+  backdrop-filter: blur(10px);
+}
+
+body.owa-polished .c-sidebar-resource {
+  background: rgba(56, 189, 248, 0.08) !important;
+  border: 1px solid rgba(56, 189, 248, 0.22) !important;
+  border-radius: 10px !important;
+  margin: 0 0.8rem 0.9rem !important;
+  padding: 0.75rem 0.6rem !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+body.owa-polished .c-sidebar-resource h2 {
+  font-family: var(--owa-font-mono) !important;
+  font-size: 1.75rem !important;
+  font-weight: 700 !important;
+  color: #7dd3fc !important;
+  margin: 0 !important;
+}
+
+body.owa-polished .c-sidebar-resource__information {
+  font-size: 1.05rem !important;
+  font-weight: 600;
+  color: var(--owa-muted) !important;
+}
+
+body.owa-polished .c-modern-sidebar .o-tab-btn {
+  height: 3.9rem !important;
+  margin: 0.25rem 0.75rem !important;
+  width: calc(100% - 1.5rem) !important;
+  border-radius: 9px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: #cbd5e1 !important;
+  font-size: 1.32rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
+}
+
+body.owa-polished .c-modern-sidebar .o-tab-btn:hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+  color: #ffffff !important;
+}
+
+body.owa-polished .c-modern-sidebar .o-tab-btn--active,
+body.owa-polished .c-modern-sidebar .o-tab-btn--antimatter.o-tab-btn--active {
+  background: rgba(56, 189, 248, 0.14) !important;
+  border-color: rgba(56, 189, 248, 0.4) !important;
+  color: #ffffff !important;
+  box-shadow: inset 3px 0 0 #38bdf8;
+}
+
+body.owa-polished .c-modern-sidebar .o-tab-btn::after {
+  display: none !important;
+}
+
+body.owa-polished .c-modern-sidebar .subtabs {
+  border-radius: 10px !important;
+  border: 1px solid var(--owa-border-strong) !important;
+  background: #0f172a !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55) !important;
+  overflow: hidden;
+}
+
+body.owa-polished .c-modern-sidebar .o-subtab-btn {
+  background: #0f172a !important;
+  color: #cbd5e1 !important;
+  border: none !important;
+  border-bottom: 1px solid var(--owa-border) !important;
+  font-size: 1.2rem !important;
+}
+
+body.owa-polished .c-modern-sidebar .o-subtab-btn:hover,
+body.owa-polished .c-modern-sidebar .o-subtab-btn--active {
+  background: rgba(56, 189, 248, 0.16) !important;
+  color: #ffffff !important;
+}
+
+/* Main Content Stage Spacing */
+body.owa-polished .game-container {
+  margin-left: 14.5rem !important;
+  width: calc(100% - 14.5rem) !important;
+  margin-top: 0 !important;
+  padding: 8.6rem 2.2rem 2.4rem !important;
+  max-width: 118rem;
+  box-sizing: border-box;
+}
+
+body.owa-polished .tab-container {
+  width: 100%;
+  border: none !important;
+}
+
+/* Hero Antimatter Header */
+body.owa-polished .c-prestige-info-blocks {
+  position: relative !important;
+  height: auto !important;
+  min-height: 7.4rem;
+  margin-bottom: 1.2rem !important;
+  padding: 1.2rem 1.8rem !important;
+  border-radius: 14px;
+  background: linear-gradient(
+    135deg,
+    rgba(19, 28, 46, 0.9),
+    rgba(15, 22, 38, 0.85)
+  );
+  border: 1px solid var(--owa-border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6rem;
+}
+
+body.owa-polished .l-game-header__center {
+  position: static !important;
+  width: auto !important;
+  flex: 1 1 auto;
+  text-align: center;
+  font-size: 1.45rem !important;
+  line-height: 1.5;
+  color: var(--owa-muted) !important;
+}
+
+body.owa-polished .l-game-header__eternity,
+body.owa-polished .l-game-header__infinity {
+  position: static !important;
+  width: auto !important;
+  min-width: 16rem;
+}
+
+body.owa-polished .c-game-header__antimatter {
+  font-family: var(--owa-font-mono) !important;
+  font-size: 3.1rem !important;
+  font-weight: 800 !important;
+  color: #38bdf8 !important;
+  text-shadow: 0 0 22px rgba(56, 189, 248, 0.35);
+  padding: 0 0.35rem;
+}
+
+/* Progressive disclosure: hide confusing pre-Tickspeed stats until Tickspeed unlocks */
+body.owa-polished.owa-no-tickspeed .l-game-header__center > div > div {
+  display: none !important;
+}
+
+/* Action Row (Until 10 / Max All / Multiplier label) */
+body.owa-polished .l-antimatter-dim-tab__header,
+body.owa-polished .l-antimatter-dim-tab__header-row {
+  border-color: var(--owa-border) !important;
+}
+
+body.owa-polished .o-primary-btn,
+body.owa-polished .o-primary-btn--new {
+  border-radius: 9px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em;
+  transition: transform 0.12s ease, background 0.14s ease, border-color 0.14s ease,
+    box-shadow 0.14s ease !important;
+}
+
+/* Vibrant Emerald Affordable Buy Buttons */
+body.owa-polished .o-primary-btn:not(.o-primary-btn--disabled):not(.o-non-clickable) {
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  border: 1px solid #34d399 !important;
+  color: #031510 !important;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+}
+
+body.owa-polished .o-primary-btn:not(.o-primary-btn--disabled):not(.o-non-clickable):hover {
+  filter: brightness(1.09);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.38);
+}
+
+/* Calm Muted Slate for Disabled / Unaffordable Buttons (replaces angry blood-red!) */
+body.owa-polished .o-primary-btn--disabled,
+body.owa-polished .o-primary-btn--disabled:hover {
+  background: #172033 !important;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+  color: #64748b !important;
+  box-shadow: none !important;
+  transform: none !important;
+  cursor: default !important;
+}
+
+/* Buy-Until-10 / Max-All utility buttons: sleek indigo-cyan style */
+body.owa-polished .l-antimatter-dim-tab__header .o-primary-btn:not(.o-primary-btn--disabled) {
+  background: rgba(56, 189, 248, 0.14) !important;
+  border: 1px solid rgba(56, 189, 248, 0.45) !important;
+  color: #e0f2fe !important;
+  box-shadow: none;
+}
+
+body.owa-polished .l-antimatter-dim-tab__header .o-primary-btn:not(.o-primary-btn--disabled):hover {
+  background: rgba(56, 189, 248, 0.24) !important;
+  color: #ffffff !important;
+}
+
+/* Tickspeed row card */
+body.owa-polished .l-tickspeed-container {
+  margin: 0.6rem auto 1rem !important;
+  padding: 0.85rem 1.2rem !important;
+  border-radius: 12px;
+  background: rgba(167, 139, 250, 0.08);
+  border: 1px solid rgba(167, 139, 250, 0.26);
+  max-width: 72rem;
+}
+
+body.owa-polished .l-tickspeed-container.l-tickspeed-container--hidden {
+  display: none !important;
+}
+
+body.owa-polished .tickspeed-btn,
+body.owa-polished .tickspeed-max-btn {
+  height: 3.4rem !important;
+  font-size: 1.25rem !important;
+}
+
+/* Clean Modern Dimension Cards */
+body.owa-polished .c-dimension-row,
+body.owa-polished .l-dimension-row-antimatter-dim {
+  background: var(--owa-card) !important;
+  border: 1px solid var(--owa-border) !important;
+  border-radius: 11px !important;
+  margin: 0.55rem auto !important;
+  padding: 0.75rem 1.2rem !important;
+  min-height: 5.2rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+body.owa-polished .c-dimension-row:hover {
+  border-color: rgba(56, 189, 248, 0.32) !important;
+  background: var(--owa-card-hover) !important;
+}
+
+body.owa-polished .c-dimension-row .c-dim-row__large {
+  font-size: 1.48rem !important;
+  font-weight: 700 !important;
+  color: #f8fafc !important;
+}
+
+body.owa-polished .c-dimension-row .c-dim-row__small {
+  font-family: var(--owa-font-mono) !important;
+  font-size: 1.2rem !important;
+  color: #38bdf8 !important;
+  font-weight: 600;
+}
+
+body.owa-polished .c-dimension-row .l-narrow-box:nth-child(2) .c-dim-row__large {
+  font-family: var(--owa-font-mono) !important;
+  color: #e2e8f0 !important;
+}
+
+/* Inline Role Badges — instantly explains the cascading dimension chain! */
+body.owa-polished .l-dimension-row-antimatter-dim [data-owa-role]::after {
+  content: attr(data-owa-role);
+  display: inline-block;
+  margin-left: 0;
+  margin-top: 0.2rem;
+  padding: 0.14rem 0.6rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #93c5fd;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* Clean Purchase Progress Fill inside Buy Button */
+body.owa-polished .c-antimatter-dim-row .o-primary-btn--new {
+  min-width: 18rem !important;
+  height: 3.9rem !important;
+  font-size: 1.22rem !important;
+  position: relative;
+  overflow: hidden;
+}
+
+body.owa-polished .c-modern-dim-purchase-count-tooltip {
+  background: #0f172a !important;
+  border: 1px solid var(--owa-border-strong) !important;
+  border-radius: 8px !important;
+  color: #cbd5e1 !important;
+  font-size: 1.1rem !important;
+  padding: 0.3rem 0.7rem !important;
+}
+
+/* DimBoost & Antimatter Galaxy Prestige Cards */
+body.owa-polished .l-dimboost-galaxy-container,
+body.owa-polished .c-dimboost-galaxy-container {
+  margin-top: 1.6rem !important;
+}
+
+body.owa-polished .reset-container {
+  background: rgba(19, 28, 46, 0.8) !important;
+  border: 1px solid var(--owa-border) !important;
+  border-radius: 13px !important;
+  padding: 1.2rem 1.4rem !important;
+  margin: 0.5rem !important;
+}
+
+body.owa-polished .reset-container h4 {
+  font-size: 1.45rem !important;
+  font-weight: 700 !important;
+  color: #f8fafc !important;
+  margin-bottom: 0.35rem !important;
+}
+
+body.owa-polished .reset-container > span {
+  font-size: 1.15rem !important;
+  color: var(--owa-muted) !important;
+}
+
+body.owa-polished .o-primary-btn--dimension-reset {
+  margin-top: 0.8rem !important;
+  padding: 0.8rem 1.1rem !important;
+  min-height: 4.8rem !important;
+  font-size: 1.15rem !important;
+  line-height: 1.35 !important;
+}
+
+/* Hide far-future locked DimBoost & Galaxy cards during the first 20 seconds so screen stays clean! */
+body.owa-polished.owa-early-stage .reset-container {
+  display: none !important;
+}
+
+/* Sleek Labeled Infinity Progress Bar */
+body.owa-polished .c-progress-bar {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 82rem !important;
+  height: 2.8rem !important;
+  margin: 1.8rem auto 0.6rem !important;
+  border-radius: 999px !important;
+  background: rgba(15, 23, 42, 0.92) !important;
+  border: 1px solid var(--owa-border-strong) !important;
+  overflow: hidden !important;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+body.owa-polished .c-progress-bar::before {
+  content: "Progress to Infinity (1.80e308 AM)";
+  position: absolute;
+  left: 1.4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  pointer-events: none;
+}
+
+body.owa-polished .c-progress-bar__fill {
+  height: 100% !important;
+  border-radius: 999px !important;
+  background: linear-gradient(90deg, #0ea5e9, #10b981, #a78bfa) !important;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+}
+
+body.owa-polished .c-progress-bar__percents {
+  position: absolute !important;
+  right: 1.4rem !important;
+  left: auto !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  z-index: 2;
+  font-family: var(--owa-font-mono) !important;
+  font-size: 1.18rem !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* Glowing Tutorial Target Ring */
+.owa-target-pulse {
+  position: relative !important;
+  box-shadow: 0 0 0 2px #34d399, 0 0 22px rgba(52, 211, 153, 0.7) !important;
+  animation: owaPulseGlow 1.3s ease-in-out infinite !important;
+}
+
+@keyframes owaPulseGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px #34d399, 0 0 16px rgba(52, 211, 153, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 4px #6ee7b7, 0 0 30px rgba(52, 211, 153, 0.9);
+  }
+}
+
+/* =========================================================
+   CUSTOM OWA UI COMPONENTS (Top HUD, Guided Mission, Modals)
+   ========================================================= */
+
+#owa-hud-bar {
+  position: fixed;
+  top: 10px;
+  right: 14px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 12px;
+  background: rgba(11, 16, 28, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  font-family: var(--owa-font-sans);
+}
+
+.owa-score-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0.16),
+    rgba(167, 139, 250, 0.14)
+  );
+  color: #f8fafc;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+
+.owa-score-pill:hover {
+  border-color: rgba(56, 189, 248, 0.7);
+  transform: translateY(-1px);
+}
+
+.owa-score-star {
+  color: #fbbf24;
+  font-size: 13px;
+}
+
+.owa-score-val {
+  font-family: var(--owa-font-mono);
+  font-size: 13px;
+  color: #ffffff;
+}
+
+.owa-score-rank {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+  padding-left: 5px;
+  border-left: 1px solid rgba(148, 163, 184, 0.28);
+}
+
+.owa-hud-btn {
+  height: 30px;
+  min-width: 30px;
+  padding: 0 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.owa-hud-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-color: rgba(148, 163, 184, 0.35);
+}
+
+.owa-hud-btn.muted {
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+/* Interactive Guided Mission Bar (Docked smoothly above game stage) */
+#owa-mission-wrap {
+  position: fixed;
+  top: 10px;
+  left: 15.6rem;
+  right: 420px;
+  z-index: 55;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  font-family: var(--owa-font-sans);
+}
+
+.owa-mission-card {
+  pointer-events: auto;
+  width: min(680px, 100%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 13px;
+  border-radius: 12px;
+  background: rgba(13, 21, 37, 0.94);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48),
+    0 0 18px rgba(56, 189, 248, 0.12);
+  backdrop-filter: blur(12px);
+}
+
+.owa-mission-card.milestone-mode {
+  width: auto;
+  max-width: 560px;
+  padding: 6px 12px;
+  border-color: rgba(148, 163, 184, 0.24);
+  background: rgba(13, 20, 34, 0.88);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.owa-mission-badge {
+  flex: 0 0 auto;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.18);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.owa-mission-card.milestone-mode .owa-mission-badge {
+  background: rgba(16, 185, 129, 0.15);
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.32);
+}
+
+.owa-mission-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.owa-mission-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.owa-mission-text {
+  font-size: 11.5px;
+  color: #cbd5e1;
+  line-height: 1.35;
+  margin-top: 1px;
+}
+
+.owa-mission-text strong {
+  color: #ffffff;
+}
+
+.owa-mission-text kbd {
+  font-family: var(--owa-font-mono);
+  font-size: 10.5px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.owa-mission-progress {
+  flex: 0 0 auto;
+  font-family: var(--owa-font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #34d399;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: rgba(16, 185, 129, 0.14);
+}
+
+.owa-mission-cta {
+  flex: 0 0 auto;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 7px;
+  border: none;
+  background: linear-gradient(135deg, #10b981, #38bdf8);
+  color: #031510;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.owa-mission-cta:hover {
+  filter: brightness(1.08);
+}
+
+.owa-mission-cta:disabled {
+  background: rgba(148, 163, 184, 0.16);
+  color: #94a3b8;
+  cursor: default;
+}
+
+.owa-mission-skip {
+  flex: 0 0 auto;
+  background: transparent;
+  border: none;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 3px 5px;
+  border-radius: 5px;
+}
+
+.owa-mission-skip:hover {
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Milestone Toast — bottom-right so it never overlaps HUD, Mission Bar, or native Achievements */
+#owa-toast-root {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 80;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 8px;
+  pointer-events: none;
+  font-family: var(--owa-font-sans);
+  text-align: left;
+}
+
+.owa-toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(11, 18, 32, 0.95);
+  border: 1px solid rgba(52, 211, 153, 0.55);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.52);
+  color: #ffffff;
+  animation: owaSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes owaSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.owa-toast-icon {
+  font-size: 16px;
+  color: #34d399;
+}
+
+.owa-toast-kicker {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #34d399;
+}
+
+.owa-toast-msg {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   COSMIC TITLE SCREEN OVERLAY
+   ========================================================= */
+
+#owa-title-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(
+      circle at 50% 42%,
+      rgba(16, 28, 52, 0.84),
+      rgba(6, 9, 17, 0.96) 72%
+    );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: var(--owa-font-sans);
+  transition: opacity 0.25s ease;
+}
+
+#owa-title-overlay.owa-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#owa-starfield {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.owa-title-card {
+  position: relative;
+  z-index: 2;
+  width: min(640px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  border-radius: 20px;
+  background: rgba(12, 18, 32, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.72),
+    0 0 60px rgba(56, 189, 248, 0.1);
+  padding: 28px 30px 24px;
+  text-align: center;
+  color: #f8fafc;
+}
+
+.owa-title-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  margin-bottom: 12px;
+}
+
+.owa-title-heading {
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  margin: 0;
+  background: linear-gradient(115deg, #ffffff 15%, #7dd3fc 58%, #c4b5fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.owa-title-sub {
+  margin: 10px auto 18px;
+  max-width: 500px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+/* Visual 3-Step Flow Chain on Title Screen */
+.owa-flow-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.owa-flow-step {
+  padding: 12px 13px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.owa-flow-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  font-family: var(--owa-font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  color: #06131c;
+  background: linear-gradient(135deg, #38bdf8, #34d399);
+  margin-bottom: 7px;
+}
+
+.owa-flow-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.owa-flow-desc {
+  font-size: 11.5px;
+  line-height: 1.42;
+  color: #94a3b8;
+}
+
+.owa-title-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.owa-stat-tile {
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.06);
+  border: 1px solid rgba(56, 189, 248, 0.18);
+}
+
+.owa-stat-k {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.owa-stat-v {
+  margin-top: 3px;
+  font-family: var(--owa-font-mono);
+  font-size: 16px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.owa-title-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.owa-btn-hero {
+  height: 44px;
+  padding: 0 26px;
+  border-radius: 11px;
+  border: none;
+  background: linear-gradient(135deg, #38bdf8, #10b981);
+  color: #031510;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(56, 189, 248, 0.32);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.owa-btn-hero:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.owa-btn-ghost {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 11px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e2e8f0;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.owa-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(148, 163, 184, 0.45);
+  color: #ffffff;
+}
+
+.owa-title-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.owa-pill-toggle {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(255, 255, 255, 0.04);
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.owa-pill-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+/* =========================================================
+   GUIDE & SCOREBOARD MODALS
+   ========================================================= */
+
+.owa-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(6, 9, 17, 0.78);
+  backdrop-filter: blur(8px);
+  font-family: var(--owa-font-sans);
+}
+
+.owa-modal-backdrop.owa-hidden {
+  display: none;
+}
+
+.owa-modal-panel {
+  width: min(640px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  border-radius: 16px;
+  background: #101727;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+  padding: 20px 22px 22px;
+  color: #f1f5f9;
+  text-align: left;
+}
+
+.owa-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.owa-modal-kicker {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #38bdf8;
+}
+
+.owa-modal-title {
+  font-size: 20px;
+  font-weight: 800;
+  margin-top: 2px;
+  color: #ffffff;
+}
+
+.owa-modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(255, 255, 255, 0.05);
+  color: #cbd5e1;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.owa-modal-close:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.owa-guide-diagram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  margin-bottom: 14px;
+  font-size: 11.8px;
+  font-weight: 700;
+  color: #e0f2fe;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  overflow-x: auto;
+}
+
+.owa-guide-arrow {
+  color: #34d399;
+  font-family: var(--owa-font-mono);
+}
+
+.owa-guide-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 14px;
+}
+
+.owa-guide-item {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.owa-guide-item h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 4px;
+}
+
+.owa-guide-item p {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #94a3b8;
+  margin: 0;
+}
+
+.owa-kbd-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.owa-kbd-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.owa-kbd-row kbd {
+  font-family: var(--owa-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.owa-score-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0.16),
+    rgba(167, 139, 250, 0.14)
+  );
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  margin-bottom: 12px;
+}
+
+.owa-score-big {
+  font-family: var(--owa-font-mono);
+  font-size: 30px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.owa-rank-badge {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.18);
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  color: #fde68a;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.owa-breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.owa-breakdown-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.owa-breakdown-row strong {
+  font-family: var(--owa-font-mono);
+  color: #34d399;
+}
+
+.owa-rank-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin: 6px 0 14px;
+}
+
+.owa-rank-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #34d399, #fbbf24);
+  transition: width 0.3s ease;
+}
+
+/* Responsive adjustments for OWA 1120x630 embed and narrower screens */
+@media (max-height: 700px) and (min-width: 821px) {
+  body.owa-polished .game-container {
+    padding: 6.2rem 1.8rem 1.2rem !important;
+  }
+
+  body.owa-polished .c-prestige-info-blocks {
+    min-height: 0 !important;
+    padding: 0.65rem 1.4rem !important;
+    margin-bottom: 0.65rem !important;
+  }
+
+  body.owa-polished .c-game-header__antimatter {
+    font-size: 2.35rem !important;
+  }
+
+  body.owa-polished .l-tickspeed-container {
+    margin: 0.35rem auto 0.55rem !important;
+    padding: 0.45rem 0.85rem !important;
+  }
+
+  body.owa-polished .c-dimension-row,
+  body.owa-polished .l-dimension-row-antimatter-dim {
+    min-height: 3.9rem !important;
+    padding: 0.4rem 1rem !important;
+    margin: 0.3rem auto !important;
+  }
+
+  body.owa-polished .c-antimatter-dim-row .o-primary-btn--new {
+    height: 3.1rem !important;
+    font-size: 1.12rem !important;
+  }
+
+  body.owa-polished .c-progress-bar {
+    height: 2.2rem !important;
+    margin: 0.75rem auto 0.25rem !important;
+  }
+}
+
+@media (max-width: 1060px) {
+  #owa-mission-wrap {
+    left: 15.2rem;
+    right: 14px;
+    top: 48px;
+  }
+
+  body.owa-polished .game-container {
+    padding-top: 9.8rem !important;
+  }
+}
+
+@media (max-width: 820px) {
+  body.owa-polished .c-modern-sidebar {
+    width: 11.5rem !important;
+  }
+
+  body.owa-polished .game-container {
+    margin-left: 11.5rem !important;
+    width: calc(100% - 11.5rem) !important;
+    padding: 9.6rem 1rem 2rem !important;
+  }
+
+  #owa-mission-wrap {
+    left: 12rem;
+    right: 8px;
+  }
+
+  .owa-flow-grid,
+  .owa-guide-list,
+  .owa-kbd-grid,
+  .owa-breakdown-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body.owa-polished .l-dimension-row-antimatter-dim [data-owa-role]::after {
+    display: none;
+  }
+}
