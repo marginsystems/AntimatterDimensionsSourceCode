@@ -1,8 +1,8 @@
 /* Open Web Arcade — Antimatter Dimensions Polish Layer
- * Adds: Cosmic Title Screen, 5-Step Guided Interactive Tutorial,
- * Procedural Quantum Synth Audio (wired to OWA volume),
- * Cosmic Scoreboard (wired to window.OWA.score),
- * Production Role Badges, and Clean Progressive UI.
+ * Warm Obsidian & Burnished Amber Scientific Console
+ * Includes: Editorial Title Screen, 5-Step Guided Mission Strip,
+ * Procedural Quantum Synth Audio (OWA volume synced),
+ * Cosmic Scoreboard (window.OWA.score), and Inline Dimension Role Labels.
  */
 (function () {
   "use strict";
@@ -13,14 +13,14 @@
   const SCORE_KEY = "ad_owa_score_v1";
 
   const DIM_ROLES = [
-    "→ makes Antimatter",
-    "→ makes 1st Dims",
-    "→ makes 2nd Dims",
-    "→ makes 3rd Dims",
-    "→ makes 4th Dims",
-    "→ makes 5th Dims",
-    "→ makes 6th Dims",
-    "→ makes 7th Dims",
+    "produces Antimatter",
+    "produces 1st Dimensions",
+    "produces 2nd Dimensions",
+    "produces 3rd Dimensions",
+    "produces 4th Dimensions",
+    "produces 5th Dimensions",
+    "produces 6th Dimensions",
+    "produces 7th Dimensions",
   ];
 
   const RANKS = [
@@ -35,7 +35,6 @@
     { name: "Celestial", min: 200000 },
   ];
 
-  // Apply polished dark cosmic class immediately to avoid unstyled flash
   document.addEventListener("DOMContentLoaded", function () {
     document.body.classList.add("owa-polished");
   });
@@ -44,7 +43,7 @@
   }
 
   /* =========================================================
-   * 1. PROCEDURAL QUANTUM SYNTH AUDIO (OWA Volume Integrated)
+   * 1. PROCEDURAL QUANTUM SYNTH AUDIO (OWA Volume Synced)
    * ========================================================= */
   let audioCtx = null;
   let masterGain = null;
@@ -141,7 +140,7 @@
   const TIER_NOTES = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25];
 
   function sfxClick() {
-    playTone({ freq: 520, freqEnd: 380, dur: 0.035, vol: 0.1, wave: "triangle" });
+    playTone({ freq: 520, freqEnd: 380, dur: 0.032, vol: 0.1, wave: "triangle" });
   }
 
   function sfxBuyDimension(tier, hitTen) {
@@ -149,7 +148,7 @@
     if (now - lastSfxAt < 45) return;
     lastSfxAt = now;
     const base = TIER_NOTES[Math.max(0, Math.min(7, (tier || 1) - 1))];
-    playTone({ freq: base, freqEnd: base * 1.03, dur: 0.095, vol: 0.14, wave: "triangle" });
+    playTone({ freq: base, freqEnd: base * 1.03, dur: 0.09, vol: 0.14, wave: "triangle" });
     if (hitTen) {
       playTone({ freq: base * 1.5, dur: 0.15, vol: 0.13, wave: "sine", delay: 0.045 });
       playTone({ freq: base * 2.0, dur: 0.22, vol: 0.12, wave: "sine", delay: 0.09 });
@@ -394,7 +393,7 @@
   }
 
   /* =========================================================
-   * 3. TOASTS & UI DOM BUILDERS
+   * 3. TOASTS & UI HELPERS
    * ========================================================= */
   let toastRoot = null;
 
@@ -403,18 +402,17 @@
     const el = document.createElement("div");
     el.className = "owa-toast";
     el.innerHTML =
-      '<span class="owa-toast-icon">✦</span>' +
-      '<div><div class="owa-toast-kicker"></div><div class="owa-toast-msg"></div></div>';
+      '<div class="owa-toast-kicker"></div><div class="owa-toast-msg"></div>';
     el.querySelector(".owa-toast-kicker").textContent = kicker;
     el.querySelector(".owa-toast-msg").textContent = msg;
     toastRoot.appendChild(el);
     setTimeout(function () {
       el.style.opacity = "0";
-      el.style.transition = "opacity 0.25s ease";
+      el.style.transition = "opacity 0.22s ease";
       setTimeout(function () {
         if (el.parentNode) el.parentNode.removeChild(el);
-      }, 260);
-    }, 3400);
+      }, 240);
+    }, 3200);
   }
 
   function syncSoundButtons() {
@@ -422,12 +420,11 @@
     const hudBtn = document.getElementById("owa-btn-sound");
     if (hudBtn) {
       hudBtn.classList.toggle("muted", muted);
-      hudBtn.title = muted ? "Unmute Audio" : "Mute Audio";
-      hudBtn.textContent = muted ? "✕ Sound" : "♪ Sound";
+      hudBtn.textContent = muted ? "Sound: Off" : "Sound: On";
     }
     const titleBtn = document.getElementById("owa-title-sound");
     if (titleBtn) {
-      titleBtn.textContent = muted ? "✕ Sound Muted" : "♪ Sound On";
+      titleBtn.textContent = muted ? "Sound: Off" : "Sound: On";
     }
   }
 
@@ -447,11 +444,11 @@
   }
 
   /* =========================================================
-   * 4. STARFIELD ANIMATION ON TITLE SCREEN
+   * 4. SUBTLE WARM GEOMETRIC BACKDROP ON TITLE SCREEN
    * ========================================================= */
   let starAnimId = null;
 
-  function startStarfield() {
+  function startBackdrop() {
     const canvas = document.getElementById("owa-starfield");
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -463,15 +460,14 @@
     }
     resize();
 
-    const stars = [];
-    for (let i = 0; i < 85; i++) {
-      stars.push({
+    const motes = [];
+    for (let i = 0; i < 42; i++) {
+      motes.push({
         x: Math.random(),
         y: Math.random(),
-        r: 0.7 + Math.random() * 1.6,
-        a: 0.2 + Math.random() * 0.65,
-        s: 0.00015 + Math.random() * 0.00045,
-        hue: i % 3 === 0 ? "198, 93%, 72%" : i % 3 === 1 ? "258, 90%, 78%" : "160, 84%, 70%",
+        r: 0.8 + Math.random() * 1.1,
+        a: 0.08 + Math.random() * 0.2,
+        s: 0.0001 + Math.random() * 0.00025,
       });
     }
 
@@ -485,39 +481,40 @@
       if (canvas.width !== window.innerWidth || canvas.height !== window.innerHeight) {
         resize();
       }
-      t += 0.014;
+      t += 0.008;
       const w = canvas.width;
       const h = canvas.height;
       ctx.clearRect(0, 0, w, h);
 
-      // Subtle orbiting antimatter rings behind title card
-      const cx = w * 0.5;
-      const cy = h * 0.5;
+      // Subtle architectural coordinate rings offset cleanly to the right
+      const cx = w * 0.78;
+      const cy = h * 0.46;
       ctx.save();
       ctx.translate(cx, cy);
-      for (let ring = 0; ring < 3; ring++) {
-        const rad = Math.min(w, h) * (0.28 + ring * 0.11);
-        ctx.strokeStyle =
-          ring === 0
-            ? "rgba(56, 189, 248, 0.12)"
-            : ring === 1
-            ? "rgba(167, 139, 250, 0.1)"
-            : "rgba(16, 185, 129, 0.08)";
-        ctx.lineWidth = 1.2;
+      for (let i = 0; i < 3; i++) {
+        const rad = Math.min(w, h) * (0.2 + i * 0.14);
+        ctx.strokeStyle = "rgba(224, 155, 61, " + (0.09 - i * 0.022).toFixed(3) + ")";
+        ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.ellipse(0, 0, rad * 1.35, rad * 0.75, t * (ring % 2 === 0 ? 0.18 : -0.14) + ring, 0, Math.PI * 2);
+        ctx.arc(0, 0, rad, 0, Math.PI * 2);
         ctx.stroke();
+
+        // Single orbiting marker dot on each ring
+        const angle = t * (0.38 - i * 0.11) + i * 2.1;
+        ctx.fillStyle = "rgba(224, 155, 61, 0.45)";
+        ctx.beginPath();
+        ctx.arc(Math.cos(angle) * rad, Math.sin(angle) * rad, 2.2, 0, Math.PI * 2);
+        ctx.fill();
       }
       ctx.restore();
 
-      for (let i = 0; i < stars.length; i++) {
-        const st = stars[i];
-        st.y -= st.s;
-        if (st.y < 0) st.y = 1;
-        const pulse = st.a * (0.7 + 0.3 * Math.sin(t * 2 + i));
-        ctx.fillStyle = "hsla(" + st.hue + ", " + pulse.toFixed(2) + ")";
+      for (let i = 0; i < motes.length; i++) {
+        const m = motes[i];
+        m.y -= m.s;
+        if (m.y < 0) m.y = 1;
+        ctx.fillStyle = "rgba(242, 236, 225, " + m.a.toFixed(2) + ")";
         ctx.beginPath();
-        ctx.arc(st.x * w, st.y * h, st.r, 0, Math.PI * 2);
+        ctx.arc(m.x * w, m.y * h, m.r, 0, Math.PI * 2);
         ctx.fill();
       }
 
@@ -529,141 +526,137 @@
   }
 
   /* =========================================================
-   * 5. BUILD CUSTOM OVERLAYS (HUD, Mission, Title, Modals)
+   * 5. BUILD FLAT ARCHITECTURAL UI OVERLAYS
    * ========================================================= */
   function buildOverlays() {
-    // Toast container
     toastRoot = document.createElement("div");
     toastRoot.id = "owa-toast-root";
     document.body.appendChild(toastRoot);
 
-    // Top-right Cosmic HUD Bar
-    const hud = document.createElement("div");
-    hud.id = "owa-hud-bar";
-    hud.innerHTML =
-      '<button type="button" class="owa-score-pill" id="owa-btn-score" title="Open Cosmic Scoreboard">' +
-      '  <span class="owa-score-star">★</span>' +
-      '  <span class="owa-score-val" id="owa-hud-score">0</span>' +
-      '  <span class="owa-score-rank" id="owa-hud-rank">Subatomic</span>' +
-      "</button>" +
-      '<button type="button" class="owa-hud-btn" id="owa-btn-sound" title="Toggle Audio">♪ Sound</button>' +
-      '<button type="button" class="owa-hud-btn" id="owa-btn-guide" title="Quick Visual Guide">? Guide</button>' +
-      '<button type="button" class="owa-hud-btn" id="owa-btn-fs" title="Fullscreen">⤢</button>' +
-      '<button type="button" class="owa-hud-btn" id="owa-btn-menu" title="Title Menu">Menu</button>';
-    document.body.appendChild(hud);
+    // Unified single-row top console bar (Guided Mission + Right Utility Controls)
+    const topbar = document.createElement("div");
+    topbar.id = "owa-topbar";
+    topbar.innerHTML =
+      '<div id="owa-mission-slot"></div>' +
+      '<div class="owa-util-group">' +
+      '  <button type="button" class="owa-util-btn score-btn" id="owa-btn-score" title="Score &amp; Rank">' +
+      '    <span id="owa-hud-score">0</span> pts · <span class="rank-tag" id="owa-hud-rank">Subatomic</span>' +
+      "  </button>" +
+      '  <button type="button" class="owa-util-btn" id="owa-btn-sound">Sound: On</button>' +
+      '  <button type="button" class="owa-util-btn" id="owa-btn-guide">Guide</button>' +
+      '  <button type="button" class="owa-util-btn" id="owa-btn-fs" title="Fullscreen">Fullscreen</button>' +
+      '  <button type="button" class="owa-util-btn" id="owa-btn-menu">Menu</button>' +
+      "</div>";
+    document.body.appendChild(topbar);
 
-    // Guided Interactive Mission Bar
-    const missionWrap = document.createElement("div");
-    missionWrap.id = "owa-mission-wrap";
-    missionWrap.innerHTML = '<div class="owa-mission-card" id="owa-mission-card"></div>';
-    document.body.appendChild(missionWrap);
-
-    // Cosmic Title Screen Overlay
+    // Full-bleed editorial Title Screen — ZERO cards inside cards
     const titleOverlay = document.createElement("div");
     titleOverlay.id = "owa-title-overlay";
     titleOverlay.innerHTML =
       '<canvas id="owa-starfield" aria-hidden="true"></canvas>' +
-      '<div class="owa-title-card" role="dialog" aria-label="Antimatter Dimensions Title Screen">' +
-      '  <div class="owa-title-eyebrow">✦ EXPONENTIAL SCI-FI IDLE</div>' +
-      '  <h1 class="owa-title-heading">ANTIMATTER DIMENSIONS</h1>' +
-      '  <p class="owa-title-sub">Build cascading Dimensions that produce each other — grow from <strong>10 Antimatter</strong> all the way to <strong>Infinity (1.80e308)</strong> and beyond.</p>' +
+      '<div class="owa-title-stage" role="dialog" aria-label="Antimatter Dimensions">' +
+      '  <div class="owa-title-index">00 // INCREMENTAL SIMULATION</div>' +
+      '  <h1 class="owa-title-heading">Antimatter Dimensions</h1>' +
+      '  <p class="owa-title-sub">Build Dimensions that produce each other. Scale from <strong>10 Antimatter</strong> to <strong>Infinity (1.80e308)</strong> and beyond.</p>' +
+      '  <hr class="owa-title-rule">' +
       '  <div class="owa-flow-grid">' +
       '    <div class="owa-flow-step">' +
-      '      <div class="owa-flow-num">1</div>' +
-      '      <div class="owa-flow-title">Chain Dimensions</div>' +
-      '      <div class="owa-flow-desc">1st makes Antimatter, 2nd builds 1st, 3rd builds 2nd — creating runaway exponential growth.</div>' +
+      '      <div class="owa-flow-num">01 / CHAIN</div>' +
+      '      <div class="owa-flow-title">Cascading Dimensions</div>' +
+      '      <div class="owa-flow-desc">1st makes Antimatter, 2nd produces 1st, 3rd produces 2nd — compounding every second.</div>' +
       "    </div>" +
       '    <div class="owa-flow-step">' +
-      '      <div class="owa-flow-num">2</div>' +
+      '      <div class="owa-flow-num">02 / MULTIPLY</div>' +
       '      <div class="owa-flow-title">10× &amp; Tickspeed</div>' +
-      '      <div class="owa-flow-desc">Every 10 bought doubles output (×2). Tickspeed accelerates every Dimension at once.</div>' +
+      '      <div class="owa-flow-desc">Every 10 bought doubles a Dimension’s output. Tickspeed speeds up every tier together.</div>' +
       "    </div>" +
       '    <div class="owa-flow-step">' +
-      '      <div class="owa-flow-num">3</div>' +
-      '      <div class="owa-flow-title">Boost to Infinity</div>' +
-      '      <div class="owa-flow-desc">Trigger Dimension Boosts &amp; Galaxies to unlock Tiers 5–8 and shatter Infinity!</div>' +
+      '      <div class="owa-flow-num">03 / PRESTIGE</div>' +
+      '      <div class="owa-flow-title">Boosts &amp; Galaxies</div>' +
+      '      <div class="owa-flow-desc">Reset higher to unlock Tiers 5–8, supercharge Tickspeed, and reach Infinity.</div>' +
       "    </div>" +
       "  </div>" +
-      '  <div class="owa-title-stats">' +
-      '    <div class="owa-stat-tile"><div class="owa-stat-k">COSMIC SCORE</div><div class="owa-stat-v" id="owa-t-score">0</div></div>' +
-      '    <div class="owa-stat-tile"><div class="owa-stat-k">RANK TIER</div><div class="owa-stat-v" id="owa-t-rank">Subatomic</div></div>' +
-      '    <div class="owa-stat-tile"><div class="owa-stat-k">ACHIEVEMENTS</div><div class="owa-stat-v" id="owa-t-ach">0</div></div>' +
+      '  <hr class="owa-title-rule">' +
+      '  <div class="owa-title-meta">' +
+      '    <span>SCORE<strong id="owa-t-score">0</strong></span>' +
+      '    <span>RANK<strong id="owa-t-rank">Subatomic</strong></span>' +
+      '    <span>ACHIEVEMENTS<strong id="owa-t-ach">0</strong></span>' +
       "  </div>" +
       '  <div class="owa-title-actions">' +
-      '    <button type="button" class="owa-btn-hero" id="owa-title-play">Start Guided Play</button>' +
+      '    <button type="button" class="owa-btn-hero" id="owa-title-play">Start Playing</button>' +
       '    <button type="button" class="owa-btn-ghost" id="owa-title-guide">How to Play</button>' +
-      "  </div>" +
-      '  <div class="owa-title-footer">' +
-      '    <button type="button" class="owa-pill-toggle" id="owa-title-sound">♪ Sound On</button>' +
-      '    <button type="button" class="owa-pill-toggle" id="owa-title-fs">⤢ Fullscreen</button>' +
+      '    <div class="owa-title-text-links">' +
+      '      <button type="button" class="owa-text-toggle" id="owa-title-sound">Sound: On</button>' +
+      '      <button type="button" class="owa-text-toggle" id="owa-title-fs">Fullscreen</button>' +
+      "    </div>" +
       "  </div>" +
       "</div>";
     document.body.appendChild(titleOverlay);
 
-    // Quick Visual Guide Modal
+    // Flat Architectural Quick Guide Modal
     const guideModal = document.createElement("div");
     guideModal.id = "owa-guide-modal";
     guideModal.className = "owa-modal-backdrop owa-hidden";
     guideModal.innerHTML =
       '<div class="owa-modal-panel" role="dialog" aria-label="How to Play">' +
       '  <div class="owa-modal-head">' +
-      '    <div><div class="owa-modal-kicker">QUICK VISUAL GUIDE</div><div class="owa-modal-title">How Antimatter Dimensions Works</div></div>' +
+      '    <div><div class="owa-modal-kicker">FIELD MANUAL</div><div class="owa-modal-title">How Antimatter Dimensions Works</div></div>' +
       '    <button type="button" class="owa-modal-close" id="owa-guide-close" aria-label="Close">✕</button>' +
       "  </div>" +
       '  <div class="owa-guide-diagram">' +
-      '    <span>4th Dim</span><span class="owa-guide-arrow">→ builds →</span>' +
-      '    <span>3rd Dim</span><span class="owa-guide-arrow">→ builds →</span>' +
-      '    <span>2nd Dim</span><span class="owa-guide-arrow">→ builds →</span>' +
-      '    <span>1st Dim</span><span class="owa-guide-arrow">→ makes →</span>' +
-      '    <span style="color:#38bdf8">Antimatter</span>' +
+      '    <span>4th Dim</span><span class="owa-guide-arrow">→</span>' +
+      '    <span>3rd Dim</span><span class="owa-guide-arrow">→</span>' +
+      '    <span>2nd Dim</span><span class="owa-guide-arrow">→</span>' +
+      '    <span>1st Dim</span><span class="owa-guide-arrow">→</span>' +
+      '    <span style="color:#e09b3d">Antimatter</span>' +
       "  </div>" +
       '  <div class="owa-guide-list">' +
-      '    <div class="owa-guide-item"><h4>Buy 10 = ×2.00 Multiplier</h4><p>Every time you buy 10 of a Dimension, its multiplier doubles. Keep buying up to multiples of 10 for massive speed spikes.</p></div>' +
-      '    <div class="owa-guide-item"><h4>Tickspeed Upgrades</h4><p>Unlocks right after your first 2nd Dimension. Each Tickspeed upgrade speeds up ALL Dimensions together.</p></div>' +
-      '    <div class="owa-guide-item"><h4>Dimension Boosts</h4><p>When you reach 20 of your highest unlocked Dimension, reset to unlock the 5th–8th Dimensions and multiply production!</p></div>' +
-      '    <div class="owa-guide-item"><h4>Galaxies &amp; Infinity</h4><p>At 80 8th Dimensions, buy an Antimatter Galaxy to supercharge Tickspeed. Reach 1.80e308 Antimatter to trigger Big Crunch (Infinity)!</p></div>' +
+      '    <div class="owa-guide-item"><h4>Buy 10 = ×2.00 Multiplier</h4><p>Every 10 purchases of a Dimension doubles its output. Aim for multiples of 10 for sharp acceleration.</p></div>' +
+      '    <div class="owa-guide-item"><h4>Tickspeed Upgrades</h4><p>Unlocks after buying your first 2nd Dimension. Speeds up every Dimension simultaneously.</p></div>' +
+      '    <div class="owa-guide-item"><h4>Dimension Boosts</h4><p>At 20 of your highest unlocked Dimension, reset to unlock Tiers 5–8 and add a permanent multiplier.</p></div>' +
+      '    <div class="owa-guide-item"><h4>Galaxies &amp; Infinity</h4><p>At 80 8th Dimensions, buy an Antimatter Galaxy to strengthen Tickspeed. Hit 1.80e308 Antimatter for Big Crunch.</p></div>' +
       "  </div>" +
-      '  <div class="owa-modal-kicker" style="margin-bottom:7px;">FAST KEYBOARD SHORTCUTS</div>' +
+      '  <div class="owa-modal-kicker">KEYBOARD SHORTCUTS</div>' +
       '  <div class="owa-kbd-grid">' +
       '    <div class="owa-kbd-row"><kbd>M</kbd><span>Max All (buy everything affordable)</span></div>' +
       '    <div class="owa-kbd-row"><kbd>1 – 8</kbd><span>Buy 1st through 8th Dimension</span></div>' +
       '    <div class="owa-kbd-row"><kbd>T</kbd><span>Buy Tickspeed upgrade</span></div>' +
       '    <div class="owa-kbd-row"><kbd>D / G / C</kbd><span>DimBoost / Galaxy / Big Crunch</span></div>' +
       "  </div>" +
-      '  <div style="display:flex;gap:8px;justify-content:flex-end;">' +
-      '    <button type="button" class="owa-btn-ghost" style="height:36px;font-size:12.5px;" id="owa-replay-tut">Replay 5-Step Tutorial</button>' +
-      '    <button type="button" class="owa-btn-hero" style="height:36px;padding:0 18px;font-size:13px;" id="owa-guide-done">Got It</button>' +
+      '  <div style="display:flex;gap:10px;justify-content:flex-end;">' +
+      '    <button type="button" class="owa-btn-ghost" style="height:36px;font-size:12.5px;" id="owa-replay-tut">Replay Guided Tutorial</button>' +
+      '    <button type="button" class="owa-btn-hero" style="height:36px;padding:0 18px;font-size:13px;" id="owa-guide-done">Close</button>' +
       "  </div>" +
       "</div>";
     document.body.appendChild(guideModal);
 
-    // Cosmic Scoreboard Modal
+    // Flat Architectural Scoreboard Modal
     const scoreModal = document.createElement("div");
     scoreModal.id = "owa-score-modal";
     scoreModal.className = "owa-modal-backdrop owa-hidden";
     scoreModal.innerHTML =
-      '<div class="owa-modal-panel" role="dialog" aria-label="Cosmic Scoreboard">' +
+      '<div class="owa-modal-panel" role="dialog" aria-label="Score and Rank">' +
       '  <div class="owa-modal-head">' +
-      '    <div><div class="owa-modal-kicker">OPEN WEB ARCADE LEADERBOARD</div><div class="owa-modal-title">Cosmic Score &amp; Rank</div></div>' +
+      '    <div><div class="owa-modal-kicker">OPEN WEB ARCADE SCOREBOARD</div><div class="owa-modal-title">Score &amp; Rank</div></div>' +
       '    <button type="button" class="owa-modal-close" id="owa-score-close" aria-label="Close">✕</button>' +
       "  </div>" +
       '  <div class="owa-score-hero">' +
-      '    <div><div class="owa-stat-k">PEAK COSMIC SCORE</div><div class="owa-score-big" id="owa-sb-score">0 pts</div></div>' +
-      '    <div class="owa-rank-badge" id="owa-sb-rank">Subatomic</div>' +
+      '    <div class="owa-score-big" id="owa-sb-score">0 pts</div>' +
+      '    <div class="owa-rank-label" id="owa-sb-rank">Subatomic</div>' +
       "  </div>" +
-      '  <div style="display:flex;justify-content:space-between;font-size:11.5px;color:#94a3b8;">' +
-      '    <span id="owa-sb-next-label">Next Rank: Quantum (250 pts)</span>' +
-      '    <span id="owa-sb-pct" style="font-family:var(--owa-font-mono);color:#7dd3fc;">0%</span>' +
+      '  <div style="display:flex;justify-content:space-between;font-size:12px;color:#a39a8e;font-family:var(--ad-font-mono);">' +
+      '    <span id="owa-sb-next-label">Next: Quantum (250 pts)</span>' +
+      '    <span id="owa-sb-pct">0%</span>' +
       "  </div>" +
       '  <div class="owa-rank-track"><div class="owa-rank-fill" id="owa-sb-bar" style="width:0%"></div></div>' +
-      '  <div class="owa-breakdown-grid">' +
+      '  <div class="owa-breakdown-list">' +
       '    <div class="owa-breakdown-row"><span>Peak Antimatter Growth</span><strong id="owa-sb-am">+0</strong></div>' +
       '    <div class="owa-breakdown-row"><span>Achievements (<span id="owa-sb-ach-n">0</span>)</span><strong id="owa-sb-ach">+0</strong></div>' +
       '    <div class="owa-breakdown-row"><span>Dimension Boosts (<span id="owa-sb-db-n">0</span>)</span><strong id="owa-sb-db">+0</strong></div>' +
-      '    <div class="owa-breakdown-row"><span>Galaxies (<span id="owa-sb-gal-n">0</span>)</span><strong id="owa-sb-gal">+0</strong></div>' +
-      '    <div class="owa-breakdown-row" style="grid-column:span 2;"><span>Infinities / Eternities / Realities</span><strong id="owa-sb-prestige">+0</strong></div>' +
+      '    <div class="owa-breakdown-row"><span>Antimatter Galaxies (<span id="owa-sb-gal-n">0</span>)</span><strong id="owa-sb-gal">+0</strong></div>' +
+      '    <div class="owa-breakdown-row"><span>Infinities / Eternities / Realities</span><strong id="owa-sb-prestige">+0</strong></div>' +
       "  </div>" +
-      '  <div style="font-size:11.5px;color:#94a3b8;line-height:1.45;">Your highest Cosmic Score is saved automatically and synced to the Open Web Arcade leaderboard — Dimension Boosts and Galaxies never lower your best score.</div>' +
+      '  <div style="font-size:12px;color:#6e675e;line-height:1.5;">Peak score syncs automatically to the Open Web Arcade leaderboard and never decreases on resets.</div>' +
       "</div>";
     document.body.appendChild(scoreModal);
 
@@ -732,10 +725,22 @@
     });
 
     window.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") {
-        if (!guideModal.classList.contains("owa-hidden") || !scoreModal.classList.contains("owa-hidden")) {
-          closeModals();
-        }
+      const titleEl = document.getElementById("owa-title-overlay");
+      const titleOpen = titleEl && !titleEl.classList.contains("owa-hidden");
+      const modalOpen =
+        !guideModal.classList.contains("owa-hidden") ||
+        !scoreModal.classList.contains("owa-hidden");
+
+      if (e.key === "Escape" && modalOpen) {
+        closeModals();
+        return;
+      }
+      if (titleOpen && !modalOpen && (e.key === "Enter" || e.key === " ")) {
+        e.preventDefault();
+        ensureAudio();
+        sfxMilestone();
+        hideTitleScreen();
+        return;
       }
       if (e.key && e.key.toLowerCase() === "m" && !e.ctrlKey && !e.metaKey && !e.altKey) {
         usedMaxAll = true;
@@ -743,7 +748,7 @@
     });
 
     syncSoundButtons();
-    startStarfield();
+    startBackdrop();
   }
 
   function showTitleScreen() {
@@ -751,7 +756,7 @@
     if (!el) return;
     updateTitleStats();
     el.classList.remove("owa-hidden");
-    startStarfield();
+    startBackdrop();
   }
 
   function hideTitleScreen() {
@@ -791,7 +796,7 @@
         titleDismissed ||
         (window.AntimatterDimension && window.AntimatterDimension(1).bought > 0) ||
         d.score > 0;
-      playBtn.textContent = hasProgress ? "Continue Run" : "Start Guided Play";
+      playBtn.textContent = hasProgress ? "Continue Run" : "Start Playing";
     }
   }
 
@@ -806,8 +811,8 @@
     set(
       "owa-sb-next-label",
       d.nextRank
-        ? "Next Rank: " + d.nextRank.name + " (" + d.nextRank.min.toLocaleString() + " pts)"
-        : "Maximum Rank Reached!"
+        ? "Next: " + d.nextRank.name + " (" + d.nextRank.min.toLocaleString() + " pts)"
+        : "Maximum Rank Reached"
     );
     set("owa-sb-pct", d.rankPct + "%");
     const bar = document.getElementById("owa-sb-bar");
@@ -823,27 +828,22 @@
   }
 
   /* =========================================================
-   * 6. INTERACTIVE 5-STEP GUIDED MISSION + TARGET PULSE
+   * 6. 5-STEP GUIDED MISSION STRIP + TARGET OUTLINE
    * ========================================================= */
   let currentPulseEl = null;
   let lastMissionKey = "";
 
   function setTargetPulse(el) {
     if (currentPulseEl === el) return;
-    if (currentPulseEl) {
-      currentPulseEl.classList.remove("owa-target-pulse");
-    }
+    if (currentPulseEl) currentPulseEl.classList.remove("owa-target-pulse");
     currentPulseEl = el || null;
-    if (currentPulseEl) {
-      currentPulseEl.classList.add("owa-target-pulse");
-    }
+    if (currentPulseEl) currentPulseEl.classList.add("owa-target-pulse");
   }
 
   function getDimBuyButton(tier) {
     const rows = document.querySelectorAll(".l-dimension-row-antimatter-dim");
     const row = rows[tier - 1];
-    if (!row) return null;
-    return row.querySelector("button.o-primary-btn");
+    return row ? row.querySelector("button.o-primary-btn") : null;
   }
 
   function getTickspeedButton() {
@@ -851,7 +851,7 @@
   }
 
   function getMaxAllButton() {
-    const btns = document.querySelectorAll(".l-antimatter-dim-tab__header button");
+    const btns = document.querySelectorAll(".modes-container button, .l-antimatter-dim-tab__header button");
     for (let i = 0; i < btns.length; i++) {
       if (/max all/i.test(btns[i].textContent || "")) return btns[i];
     }
@@ -868,8 +868,8 @@
   }
 
   function updateMissionBar() {
-    const card = document.getElementById("owa-mission-card");
-    if (!card || !window.player || !window.AntimatterDimension) return;
+    const slot = document.getElementById("owa-mission-slot");
+    if (!slot || !window.player || !window.AntimatterDimension) return;
 
     const p = window.player;
     const d1 = window.AntimatterDimension(1);
@@ -883,7 +883,6 @@
       (p.galaxies || 0) > 0 ||
       safeNum(p.infinities) > 0;
 
-    // Determine guided tutorial step (0..4) or completed (-1)
     let step = -1;
     if (!tutorialSkipped && !inAdvanced) {
       if (d1.bought < 1) step = 0;
@@ -892,14 +891,13 @@
       else if (!tsBought) step = 3;
       else if (!usedMaxAll && d3.bought < 1) step = 4;
       else {
-        // Completed all 5 guided steps!
         if (lastTutorialStep >= 0 && lastTutorialStep <= 4) {
           tutorialSkipped = true;
           try {
             localStorage.setItem(TUT_DONE_KEY, "1");
           } catch (_) {}
           sfxMilestone();
-          showToast("Tutorial Complete", "You mastered the core loop — race to Infinity!");
+          showToast("Tutorial Complete", "Core loop unlocked — scale toward Infinity.");
         }
         step = -1;
       }
@@ -914,13 +912,12 @@
 
     if (step === 0) {
       setTargetPulse(onDimTab ? getDimBuyButton(1) : null);
-      renderMission(card, {
+      renderMission(slot, {
         key: "s0_" + d1.isAffordable,
         milestone: false,
-        badge: "Step 1 / 5",
-        title: "Generate Your First Antimatter",
-        text: "Click the glowing green <strong>Buy 1</strong> button on <strong>1st Dimension</strong> (or press <kbd>1</kbd>) to start producing Antimatter.",
-        progress: "0 / 1",
+        tag: "STEP 1/5",
+        msg: "Buy your first <strong>1st Dimension</strong> (press <kbd>1</kbd>) to start generating Antimatter.",
+        prog: "0/1",
         ctaLabel: "Buy 1st Dim",
         ctaDisabled: !d1.isAffordable,
         ctaFn: function () {
@@ -932,13 +929,12 @@
 
     if (step === 1) {
       setTargetPulse(onDimTab && d1.isAffordable ? getDimBuyButton(1) : null);
-      renderMission(card, {
+      renderMission(slot, {
         key: "s1_" + d1.bought + "_" + d1.isAffordable,
         milestone: false,
-        badge: "Step 2 / 5",
-        title: "Reach 10× for a ×2.00 Speed Bonus",
-        text: "Keep buying <strong>1st Dimension</strong> (<kbd>1</kbd>). Every <strong>10 bought</strong> doubles its production multiplier!",
-        progress: d1.bought + " / 10",
+        tag: "STEP 2/5",
+        msg: "Buy <strong>10× 1st Dimension</strong> (<kbd>1</kbd>) — every 10 doubles production (×2.00).",
+        prog: d1.bought + "/10",
         ctaLabel: d1.isAffordable ? "Buy 1st Dim" : "Generating…",
         ctaDisabled: !d1.isAffordable,
         ctaFn: function () {
@@ -954,14 +950,13 @@
 
     if (step === 2) {
       setTargetPulse(onDimTab && d2.isAffordable ? getDimBuyButton(2) : null);
-      renderMission(card, {
+      renderMission(slot, {
         key: "s2_" + d2.isAffordable + "_" + formatShortAM(p.antimatter),
         milestone: false,
-        badge: "Step 3 / 5",
-        title: "Start the Exponential Chain Reaction",
-        text: "Buy <strong>2nd Dimension</strong> (Cost: 100 AM). <strong>2nd Dims produce 1st Dims</strong>, which multiply your Antimatter!",
-        progress: formatShortAM(p.antimatter) + " / 100 AM",
-        ctaLabel: d2.isAffordable ? "Buy 2nd Dim" : "Wait for 100 AM",
+        tag: "STEP 3/5",
+        msg: "Buy <strong>2nd Dimension</strong> (100 AM) — 2nd Dims produce 1st Dims automatically.",
+        prog: formatShortAM(p.antimatter) + "/100",
+        ctaLabel: d2.isAffordable ? "Buy 2nd Dim" : "Wait 100 AM",
         ctaDisabled: !d2.isAffordable,
         ctaFn: function () {
           if (typeof window.buyOneDimension === "function") window.buyOneDimension(2);
@@ -973,13 +968,12 @@
     if (step === 3) {
       const tsCan = window.Tickspeed && window.Tickspeed.isAffordable;
       setTargetPulse(onDimTab && tsCan ? getTickspeedButton() : null);
-      renderMission(card, {
+      renderMission(slot, {
         key: "s3_" + tsCan + "_" + formatShortAM(p.antimatter),
         milestone: false,
-        badge: "Step 4 / 5",
-        title: "Accelerate Everything with Tickspeed",
-        text: "You unlocked <strong>Tickspeed</strong>! Click the Tickspeed button (or press <kbd>T</kbd>) to speed up <strong>every Dimension</strong> at once.",
-        progress: tsCan ? "Ready!" : formatShortAM(p.antimatter) + " / 1K AM",
+        tag: "STEP 4/5",
+        msg: "Buy a <strong>Tickspeed</strong> upgrade (<kbd>T</kbd>) to accelerate every Dimension at once.",
+        prog: tsCan ? "Ready" : formatShortAM(p.antimatter) + "/1K",
         ctaLabel: tsCan ? "Buy Tickspeed" : "Save 1K AM",
         ctaDisabled: !tsCan,
         ctaFn: function () {
@@ -991,13 +985,12 @@
 
     if (step === 4) {
       setTargetPulse(onDimTab ? getMaxAllButton() : null);
-      renderMission(card, {
+      renderMission(slot, {
         key: "s4_" + d3.isAffordable,
         milestone: false,
-        badge: "Step 5 / 5",
-        title: "Scale Fast with Max All (M)",
-        text: "Press <kbd>M</kbd> or click <strong>Max All</strong> to buy every affordable Dimension &amp; Tickspeed at once. Next big unlock: <strong>3rd &amp; 4th Dimensions</strong>!",
-        progress: "Final Step",
+        tag: "STEP 5/5",
+        msg: "Press <kbd>M</kbd> or click <strong>Max All</strong> to buy every affordable tier &amp; Tickspeed at once.",
+        prog: "Final",
         ctaLabel: "Max All (M)",
         ctaDisabled: false,
         ctaFn: function () {
@@ -1008,70 +1001,60 @@
       return;
     }
 
-    // Post-tutorial compact Next Milestone Tracker
     setTargetPulse(null);
-    let mTitle = "Race to Infinity (1.80e308 AM)";
+    let mMsg = "Reach <strong>1.80e308 Antimatter</strong> to trigger Big Crunch (Infinity).";
     let mProg = "";
     if (d3.bought < 1 && !inAdvanced) {
-      mTitle = "Unlock 3rd Dimension (10K AM) · Press M";
+      mMsg = "Unlock <strong>3rd Dimension</strong> (10K AM) · Press <kbd>M</kbd> to Max All";
       mProg = formatShortAM(p.antimatter) + " / 10K";
     } else if (d4.bought < 1 && !inAdvanced) {
-      mTitle = "Unlock 4th Dimension (1M AM) · Builds 3rd Dims";
+      mMsg = "Unlock <strong>4th Dimension</strong> (1M AM) · Produces 3rd Dimensions";
       mProg = formatShortAM(p.antimatter) + " / 1M";
     } else if ((p.dimensionBoosts || 0) < 4 && safeNum(p.infinities) === 0) {
       const req = window.DimBoost && window.DimBoost.requirement;
       const tier = req ? req.tier : 4;
       const amt = req ? req.amount : 20;
       const have = Math.floor(safeNum(window.AntimatterDimension(tier).amount));
-      mTitle = "Dimension Boost → Reach " + amt + " × Tier " + tier + " Dims (unlocks Tier " + Math.min(8, tier + 1) + ")";
-      mProg = have + " / " + amt;
+      mMsg = "<strong>Dimension Boost</strong>: reach " + amt + " × Tier " + tier + " Dims to unlock Tier " + Math.min(8, tier + 1);
+      mProg = have + "/" + amt;
     } else if ((p.galaxies || 0) < 1 && safeNum(p.infinities) === 0) {
       const have8 = Math.floor(safeNum(d8.amount));
-      mTitle = "Antimatter Galaxy → Reach 80 × 8th Dims (supercharges Tickspeed)";
-      mProg = have8 + " / 80";
+      mMsg = "<strong>Antimatter Galaxy</strong>: reach 80 × 8th Dims to strengthen Tickspeed";
+      mProg = have8 + "/80";
     } else if (safeNum(p.infinities) === 0) {
       const pct = Math.min(100, (safeLog10(p.antimatter) / 308.25) * 100);
-      mTitle = "Reach 1.80e308 Antimatter to trigger Big Crunch (Infinity!)";
       mProg = pct.toFixed(1) + "%";
     } else {
-      mTitle = "Break Infinity & climb through Challenges, Eternity & Reality!";
+      mMsg = "Expand through <strong>Infinity Upgrades</strong>, Challenges, Eternity &amp; Reality";
       mProg = computeScoreBreakdown().rank.name;
     }
 
-    renderMission(card, {
-      key: "mile_" + mTitle + "_" + mProg,
+    renderMission(slot, {
+      key: "mile_" + mMsg + "_" + mProg,
       milestone: true,
-      badge: "Next Goal",
-      title: mTitle,
-      text: "",
-      progress: mProg,
+      tag: "GOAL",
+      msg: mMsg,
+      prog: mProg,
     });
   }
 
-  function renderMission(card, cfg) {
+  function renderMission(slot, cfg) {
     if (cfg.key === lastMissionKey) return;
     lastMissionKey = cfg.key;
-    card.className = cfg.milestone
-      ? "owa-mission-card milestone-mode"
-      : "owa-mission-card";
-    card.innerHTML =
-      '<span class="owa-mission-badge"></span>' +
-      '<div class="owa-mission-body">' +
-      '  <div class="owa-mission-title"></div>' +
-      (cfg.text ? '<div class="owa-mission-text"></div>' : "") +
-      "</div>" +
-      (cfg.progress ? '<span class="owa-mission-progress"></span>' : "") +
-      (cfg.ctaLabel ? '<button type="button" class="owa-mission-cta"></button>' : "") +
+    slot.innerHTML =
+      '<span class="' + (cfg.milestone ? "owa-step-tag milestone" : "owa-step-tag") + '"></span>' +
+      '<span class="owa-step-msg"></span>' +
+      (cfg.prog ? '<span class="owa-step-prog"></span>' : "") +
+      (cfg.ctaLabel ? '<button type="button" class="owa-step-cta"></button>' : "") +
       (!cfg.milestone
-        ? '<button type="button" class="owa-mission-skip" title="Skip tutorial">✕</button>'
+        ? '<button type="button" class="owa-step-skip" title="Skip tutorial">✕</button>'
         : "");
 
-    card.querySelector(".owa-mission-badge").textContent = cfg.badge;
-    card.querySelector(".owa-mission-title").textContent = cfg.title;
-    if (cfg.text) card.querySelector(".owa-mission-text").innerHTML = cfg.text;
-    if (cfg.progress) card.querySelector(".owa-mission-progress").textContent = cfg.progress;
+    slot.querySelector(".owa-step-tag").textContent = cfg.tag;
+    slot.querySelector(".owa-step-msg").innerHTML = cfg.msg;
+    if (cfg.prog) slot.querySelector(".owa-step-prog").textContent = cfg.prog;
 
-    const cta = card.querySelector(".owa-mission-cta");
+    const cta = slot.querySelector(".owa-step-cta");
     if (cta) {
       cta.textContent = cfg.ctaLabel;
       cta.disabled = !!cfg.ctaDisabled;
@@ -1081,7 +1064,7 @@
       });
     }
 
-    const skip = card.querySelector(".owa-mission-skip");
+    const skip = slot.querySelector(".owa-step-skip");
     if (skip) {
       skip.addEventListener("click", function () {
         sfxClick();
@@ -1097,10 +1080,9 @@
   }
 
   /* =========================================================
-   * 7. GAME HOOKS & LIVE SYNC LOOP
+   * 7. GAME HOOKS & LIVE SYNC
    * ========================================================= */
   function tagGameDOM() {
-    // 1. Tag dead Shop tab so CSS hides it cleanly
     const tabBtns = document.querySelectorAll(".c-modern-sidebar .o-tab-btn");
     for (let i = 0; i < tabBtns.length; i++) {
       const txt = (tabBtns[i].textContent || "").trim();
@@ -1109,7 +1091,6 @@
       }
     }
 
-    // 2. Tag Dimension rows 1..8 with clear inline production role badges on the title span
     const dimRows = document.querySelectorAll(".l-dimension-row-antimatter-dim");
     for (let i = 0; i < dimRows.length && i < DIM_ROLES.length; i++) {
       const labelEl = dimRows[i].querySelector(".l-narrow-box .c-dim-row__large");
@@ -1118,7 +1099,6 @@
       }
     }
 
-    // 3. Progressive disclosure flags on body
     if (window.player && window.player.options && window.player.options.news) {
       document.body.classList.toggle("owa-hide-news", !window.player.options.news.enabled);
     }
@@ -1136,7 +1116,6 @@
   }
 
   function installGameHooks() {
-    // Clean default: turn off distracting top news ticker on first visit
     try {
       if (!localStorage.getItem(INIT_KEY)) {
         if (window.player && window.player.options && window.player.options.news) {
@@ -1150,7 +1129,6 @@
       }
     } catch (_) {}
 
-    // Wrap purchase globals to add responsive synth audio without altering game logic
     if (typeof window.buyOneDimension === "function" && !window.buyOneDimension.__owaWrapped) {
       const origBuyOne = window.buyOneDimension;
       window.buyOneDimension = function (tier) {
@@ -1161,7 +1139,7 @@
           const hitTen = Math.floor(after / 10) > Math.floor(before / 10);
           sfxBuyDimension(tier, hitTen);
           if (hitTen) {
-            showToast("×2.00 Multiplier!", "Tier " + tier + " hit " + after + " bought — output doubled!");
+            showToast("×2.00 Multiplier", "Tier " + tier + " reached " + after + " — output doubled.");
           }
         }
         return res;
@@ -1182,7 +1160,7 @@
           const hitTen = Math.floor(after / 10) > Math.floor(before / 10);
           sfxBuyDimension(tier, hitTen);
           if (hitTen && after <= 20) {
-            showToast("×2.00 Multiplier!", "Tier " + tier + " reached " + after + " — speed doubled!");
+            showToast("×2.00 Multiplier", "Tier " + tier + " reached " + after + " — output doubled.");
           }
         }
         return res;
@@ -1196,9 +1174,7 @@
         const before = window.player ? window.player.totalTickBought : 0;
         const res = origTs.apply(this, arguments);
         const after = window.player ? window.player.totalTickBought : 0;
-        if (after > before) {
-          sfxTickspeed();
-        }
+        if (after > before) sfxTickspeed();
         return res;
       };
       window.buyTickSpeed.__owaWrapped = true;
@@ -1211,15 +1187,12 @@
         const beforeAM = window.player && window.player.antimatter ? window.player.antimatter.toString() : "";
         const res = origMax.apply(this, arguments);
         const afterAM = window.player && window.player.antimatter ? window.player.antimatter.toString() : "";
-        if (afterAM !== beforeAM) {
-          sfxMaxAll();
-        }
+        if (afterAM !== beforeAM) sfxMaxAll();
         return res;
       };
       window.maxAll.__owaWrapped = true;
     }
 
-    // Subscribe to major prestige & achievement events via EventHub
     if (window.EventHub && window.EventHub.logic && window.GAME_EVENT) {
       const E = window.GAME_EVENT;
       const hub = window.EventHub.logic;
@@ -1229,21 +1202,21 @@
         hub.on(E.DIMBOOST_AFTER, function () {
           sfxBoost();
           reportScoreToOWA(false);
-          showToast("Dimension Boost!", "+300 Cosmic Score · Higher Dimension unlocked!");
+          showToast("Dimension Boost", "+300 Score · Higher Dimension unlocked.");
         }, tag);
       }
       if (E.GALAXY_RESET_AFTER) {
         hub.on(E.GALAXY_RESET_AFTER, function () {
           sfxGalaxy();
           reportScoreToOWA(false);
-          showToast("Antimatter Galaxy!", "+1,200 Cosmic Score · Tickspeed supercharged!");
+          showToast("Antimatter Galaxy", "+1,200 Score · Tickspeed strengthened.");
         }, tag);
       }
       if (E.BIG_CRUNCH_AFTER) {
         hub.on(E.BIG_CRUNCH_AFTER, function () {
           sfxGalaxy();
           reportScoreToOWA(false);
-          showToast("INFINITY REACHED!", "+5,000 Cosmic Score · Big Crunch complete!");
+          showToast("Infinity Reached", "+5,000 Score · Big Crunch complete.");
         }, tag);
       }
       if (E.ACHIEVEMENT_UNLOCKED) {
@@ -1254,7 +1227,6 @@
       }
     }
 
-    // Subtle click feedback on sidebar navigation buttons
     document.addEventListener("click", function (ev) {
       const target = ev.target && ev.target.closest
         ? ev.target.closest(".c-modern-sidebar .o-tab-btn, .c-modern-sidebar .o-subtab-btn")
@@ -1289,7 +1261,6 @@
     reportScoreToOWA(true);
   }
 
-  // Wait for Antimatter Dimensions Vue app + globals to initialize cleanly
   function bootPolish() {
     buildOverlays();
     let tries = 0;
@@ -1299,6 +1270,8 @@
         clearInterval(waitTimer);
         installGameHooks();
         tickUI();
+        const loadingEl = document.getElementById("loading");
+        if (loadingEl) loadingEl.style.display = "none";
         setInterval(tickUI, 200);
       } else if (tries > 150) {
         clearInterval(waitTimer);
