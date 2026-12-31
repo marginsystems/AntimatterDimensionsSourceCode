@@ -1051,7 +1051,13 @@
         : "");
 
     slot.querySelector(".owa-step-tag").textContent = cfg.tag;
-    slot.querySelector(".owa-step-msg").innerHTML = cfg.msg;
+    // A phone has no keys to press.
+    slot.querySelector(".owa-step-msg").innerHTML = window.matchMedia("(hover: none)").matches
+      ? cfg.msg
+          .replace(/ \((?:press )?<kbd>[^<]*<\/kbd>\)/g, "")
+          .replace(/Press <kbd>M<\/kbd> or click/, "Tap")
+          .replace(/ · Press <kbd>M<\/kbd> to Max All/, "")
+      : cfg.msg;
     if (cfg.prog) slot.querySelector(".owa-step-prog").textContent = cfg.prog;
 
     const cta = slot.querySelector(".owa-step-cta");
