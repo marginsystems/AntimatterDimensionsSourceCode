@@ -1595,15 +1595,19 @@ body.owa-polished .c-progress-bar__percents {
   }
 }
 
-/* A phone held sideways: the start button has to be in sight, so the how-to rows step back. */
-@media (max-height: 480px) and (min-width: 480px) {
+/* On a low screen the start button has to be in sight, so the how-to rows step back. */
+@media (max-height: 760px) {
   #owa-title-overlay {
     align-items: flex-start;
-    padding: 12px 24px;
     overflow-y: auto;
   }
   .owa-title-stage {
     margin: auto 0;
+  }
+}
+@media (max-height: 480px), (max-height: 680px) and (max-width: 820px) {
+  #owa-title-overlay {
+    padding: 12px 24px;
   }
   .owa-title-index,
   .owa-flow-grid,
