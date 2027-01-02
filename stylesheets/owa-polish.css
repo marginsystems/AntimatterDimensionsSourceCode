@@ -1594,3 +1594,23 @@ body.owa-polished .c-progress-bar__percents {
     padding: 7px 10px;
   }
 }
+
+/* A phone held sideways: the start button has to be in sight, so the how-to rows step back. */
+@media (max-height: 480px) and (min-width: 480px) {
+  #owa-title-overlay {
+    align-items: flex-start;
+    padding: 12px 24px;
+    overflow-y: auto;
+  }
+  .owa-title-stage {
+    margin: auto 0;
+  }
+  .owa-title-index,
+  .owa-flow-grid,
+  .owa-flow-grid + .owa-title-rule {
+    display: none;
+  }
+  .owa-title-rule {
+    margin: 14px 0;
+  }
+}
